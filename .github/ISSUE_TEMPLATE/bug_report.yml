@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a crash, incorrect reading, or unexpected behavior
+body:
+  - type: markdown
+    attributes:
+      value: Please remove private process names, local paths, tokens and model names from any examples. Use the security policy for sensitive reports.
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include the expected behavior and what WMMT showed instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Include the tab, sample interval and whether the background recorder was running.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment
+      description: WMMT version, Windows build, and relevant GPU, network adapter or inference software.
+    validations:
+      required: true

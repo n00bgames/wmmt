@@ -1,0 +1,46 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish Windows x64
+        run: dotnet publish WMMT.csproj -c Release --no-self-contained -o Release
+      - name: Check sampling, history, exports and app controls
+        shell: pwsh
+        run: |
+          foreach ($check in '--check', '--check-rules', '--check-restart') {
+            $process = Start-Process -FilePath '.\Release\WMMT.exe' -ArgumentList $check -PassThru -WindowStyle Hidden
+            if (-not $process.WaitForExit(60000) -or $process.ExitCode -ne 0) {
+              throw "WMMT failed $check"
+            }
+          }
+      - name: Test the MCP server
+        run: python smoke.py
+      - name: Package the desktop app
+        uses: actions/upload-artifact@v7
+        with:
+          name: WMMT-windows-x64
+          if-no-files-found: error
+          path: |
+            Release/WMMT.exe
+            Release/WMMT.dll
+            Release/WMMT.deps.json
+            Release/WMMT.runtimeconfig.json
+            LICENSE

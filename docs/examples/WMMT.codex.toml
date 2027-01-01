@@ -1,0 +1,3 @@
+[mcp_servers.wmmt]
+command = 'C:\Tools\WMMT\WMMT.exe'
+args = ["--mcp"]

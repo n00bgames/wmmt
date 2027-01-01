@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wmmt": {
+      "command": "C:\\Tools\\WMMT\\WMMT.exe",
+      "args": ["--mcp"]
+    }
+  }
+}
